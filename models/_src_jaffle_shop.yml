@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: jaffle_shop
+    database: raw
+    schema: jaffle_shop
+    config:
+      # 1. Update this to match the EXACT column name from your DESCRIBE command
+      loaded_at_field: _ETL_LOADED_AT 
+      freshness:
+        # 2. Relax these limits so the "old" course data doesn't trigger an error
+        warn_after: {count: 500, period: day}
+        error_after: {count: 1000, period: day}
+    tables:
+      - name: customers
+      - name: orders
